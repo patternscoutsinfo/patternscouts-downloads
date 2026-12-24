@@ -1,0 +1,638 @@
+{
+ "version": 6,
+ "categories": [
+  "General",
+  "Operations",
+  "HR",
+  "Vendor",
+  "GST",
+  "Procurement",
+  "Sales"
+ ],
+ "tools": {
+  "group_and_aggregate": {
+   "title": "Group and Aggregate",
+   "summary": "Group rows and aggregate values by selected columns.",
+   "how_to": [
+    "Add your Excel file (Add files, bottom left). Crow finds the real header row and drops leading blank rows and columns.",
+    "Group by: tick one or more columns, e.g. Material Group + Plant, or Supplier + Month. Rows with the same values in these columns become one output row.",
+    "Sum of / Average of / Count of: tick the columns for each. Sum and Average are for numbers; use Count for text columns.",
+    "Press Run. One row per group: the group columns, a Group Key (all group values joined), Row Count, then each metric. Export Excel saves it; your file is never changed."
+   ],
+   "example": "Group by Plant, Sum of Net Price, Count of PO Number.",
+   "keywords": [
+    "group",
+    "aggregate",
+    "sum by",
+    "count by",
+    "average by",
+    "plant wise",
+    "vendor wise",
+    "subtotal"
+   ],
+   "categories": [
+    "GST"
+   ]
+  },
+  "duplicate_record_finder": {
+   "title": "Duplicate Record Finder",
+   "summary": "Find potential duplicate or fraud-risk records.",
+   "how_to": [
+    "Add your register (vendor master, customer list, weighment log, anything with rows and columns).",
+    "Leave the columns empty and press Run: Crow works out useful checks from your data and runs them. Or pick your own check below.",
+    "Match columns: what must be the same (spaces, punctuation and case are ignored). Differ columns: what should then also be the same, but differs.",
+    "Press Run. The Summary lists each check; each check's flagged rows are in their own tab, with your columns untouched plus GroupID, MatchKey and Differ Values. Review each group: some variations are legitimate."
+   ],
+   "example": "Match PAN, differ Vendor Code: the same PAN under two vendor codes.",
+   "keywords": [
+    "duplicate",
+    "duplicates",
+    "fraud",
+    "same pan",
+    "same gst",
+    "same bank account",
+    "repeated"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "pivot_builder": {
+   "title": "Pivot Builder",
+   "summary": "Build pivot tables with filters, rows, columns and aggregation.",
+   "how_to": [
+    "Add your Excel file.",
+    "Rows: the row labels, e.g. Customer Code, Cust Name. Columns (optional): spread across, e.g. Cement Type.",
+    "Values: the fields to total, and how: Sum, Count, Average, Min or Max.",
+    "Filter (optional, under More settings): a column and the values to keep, separated by commas.",
+    "Press Run. Grand Total row and column are added. Export Excel saves it."
+   ],
+   "example": "Rows Customer, Columns Cement Type, Values Qty (Sum).",
+   "keywords": [
+    "pivot",
+    "pivot table",
+    "cross tab",
+    "matrix",
+    "grand total",
+    "pivot by month",
+    "month wise"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "corrupt_file_checker": {
+   "title": "Corrupt File Checker",
+   "summary": "Check a folder of Excel and CSV files and list the ones that will not open.",
+   "how_to": [
+    "Type the folder to check (e.g. D:\\Data\\March). Or leave it blank to check the files already added to Crow.",
+    "Press Run. Every Excel and CSV file in the folder is opened and read, one by one.",
+    "Valid Files lists the good ones; Problem Files lists each bad file with the reason (not a real Excel file, password protected, damaged)."
+   ],
+   "example": "Folder D:\\Exports\\April: 2 of 40 files are damaged.",
+   "keywords": [
+    "corrupt",
+    "damaged file",
+    "will not open",
+    "broken excel",
+    "check files"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "file_converter": {
+   "title": "File Converter",
+   "summary": "Turn every added Excel or CSV file into tables you can export as Excel or CSV.",
+   "how_to": [
+    "Add the files to convert (xls, xlsx, xlsb, csv).",
+    "Every sheet (More settings) is on: each sheet becomes its own table. Turn it off for the first sheet only.",
+    "Press Run, then Export: pick Excel or CSV. Values are kept as text, exactly as in the file."
+   ],
+   "example": "Convert old .xls files to .xlsx.",
+   "keywords": [
+    "convert",
+    "xls to xlsx",
+    "csv to excel",
+    "excel to csv",
+    "file format"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "near_duplicate_finder": {
+   "title": "Near-Duplicate Finder",
+   "summary": "Find names that are almost the same: spelling slips, extra words, short forms.",
+   "how_to": [
+    "Add your register.",
+    "Column: the names to compare, e.g. Vendor Name or Customer Name.",
+    "Threshold (More settings): how alike two names must be, 60 to 99. 82 is the old default; lower finds more, with more false alarms.",
+    "Press Run. Similar names come out in groups with their score. Check each group: some are different parties."
+   ],
+   "example": "Vendor Name at 82: 'Shree Ganesh Traders' and 'Shri Ganesh Trader'.",
+   "keywords": [
+    "near duplicate",
+    "similar names",
+    "fuzzy",
+    "spelling",
+    "same name"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "blank_count_matrix": {
+   "title": "Blank Count Matrix",
+   "summary": "Count the blank cells in each field, group by group.",
+   "how_to": [
+    "Add your register.",
+    "Group by: the column to split by, e.g. Plant or Department.",
+    "Fields (optional): the columns to count blanks in. Empty means every column.",
+    "Spaces are blank and Totals are under More settings. Press Run: one row per group, one count per field."
+   ],
+   "example": "Group by Plant: how many blank GST numbers each plant has.",
+   "keywords": [
+    "blank",
+    "blanks",
+    "missing",
+    "empty cells",
+    "null count"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "filtered_working_data": {
+   "title": "Filtered Working Data",
+   "summary": "Keep or delete rows by up to three filters; the deleted rows are kept in their own table.",
+   "how_to": [
+    "Add your register.",
+    "Filter 1: a column, how to match (equals, contains, starts with ...), the values (comma separated) and Keep or Delete. Filters 2 and 3 are under More settings.",
+    "Logic: AND (every filter) or OR (any filter). Ignore case and Remove blank rows are there too.",
+    "Press Run. The result is the kept rows; Deleted Rows holds what was taken out."
+   ],
+   "example": "Delete rows where Status equals Cancelled.",
+   "keywords": [
+    "filter",
+    "keep rows",
+    "delete rows",
+    "remove rows",
+    "working data"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "container_weight_pivot": {
+   "title": "Container Weight Pivot",
+   "summary": "Total weights by container (or any key) across dates, side by side.",
+   "how_to": [
+    "Add the weighment or movement file.",
+    "Group by: e.g. Container No. Date column: the movement date. Values: the weights or quantities to total.",
+    "Order, and a date range or a single date, are under More settings.",
+    "Press Run. One row per group, one column per date."
+   ],
+   "example": "Group by Container No, values Weight, date Date.",
+   "keywords": [
+    "container",
+    "weight",
+    "weighment",
+    "container weight",
+    "tonnage"
+   ],
+   "categories": [
+    "Operations"
+   ]
+  },
+  "transaction_nullifier": {
+   "title": "Transaction Nullifier",
+   "summary": "Pair off entries that cancel each other (e.g. 101 against 102) and keep what is left.",
+   "how_to": [
+    "Add the transactions.",
+    "Group by: what must be the same for two entries to cancel, e.g. Material + Batch.",
+    "Rule 1: the column that tells the two sides apart (e.g. Mvt), the values of side A and side B (e.g. 101 / 102) and the quantity column. Rule 2 is under More settings.",
+    "Press Run. The result is what remains; Nullified lists the pairs that cancelled; Summary counts them."
+   ],
+   "example": "Movement 101 against 102 on Qty, by Material.",
+   "keywords": [
+    "nullify",
+    "cancel out",
+    "reversal",
+    "101 102",
+    "net off",
+    "contra"
+   ],
+   "categories": [
+    "Operations"
+   ]
+  },
+  "freight_rate_analysis": {
+   "title": "Freight Rate Analysis",
+   "summary": "Freight rate gaps on the same route, or what each trip cost per KM against the best.",
+   "how_to": [
+    "Add the freight register.",
+    "Analysis: Rate gap or Transport efficiency.",
+    "Rate gap: group by (e.g. Route + Vehicle Type), the date and the rate. Period, minimum count and minimum gap are below.",
+    "Transport efficiency: the location column(s), distance and freight amount (weight for cost per Tonne-KM). Pick the benchmark distance.",
+    "Press Run. Each group's highest-rate row comes first, with the gap and the possible saving."
+   ],
+   "example": "Transport efficiency by Destination, distance KM, amount Freight.",
+   "keywords": [
+    "freight",
+    "transport",
+    "cost per km",
+    "trip cost",
+    "route rate"
+   ],
+   "categories": [
+    "Operations"
+   ]
+  },
+  "salary_ctc_audit": {
+   "title": "Salary CTC Audit",
+   "summary": "Check every month's salary register against the CTC master: pay, PF, ESIC, Gross and Net.",
+   "how_to": [
+    "Add the CTC master and the salary register file(s). Every sheet of a register is one month.",
+    "CTC and Salary registers: pick them. Then the Employee ID in each and the Days Present / Paid Days column.",
+    "Name, Gross and Net columns, the PF / ESIC rates and the tolerance are under More settings.",
+    "Press Run. The audit workbook (with live Excel formulas) is saved in Downloads\\Crow; the Mapping sheet is shown in Crow."
+   ],
+   "example": "CTC Emp Code against Salary Emp Code, Paid Days.",
+   "keywords": [
+    "salary",
+    "ctc",
+    "payroll",
+    "pf",
+    "esic",
+    "salary audit"
+   ],
+   "categories": [
+    "HR"
+   ]
+  },
+  "attendance_audit": {
+   "title": "Attendance Audit",
+   "summary": "Check every attendance mark against the calendar: weekly offs, holidays, leave codes, sandwich leave.",
+   "how_to": [
+    "Add the attendance file: one row per employee per day.",
+    "Date and Remarks columns. Categories: each category and its weekly-off day(s), e.g. General=Sunday; Security A=Wednesday.",
+    "Employee and Category columns, the holiday list, your own codes and sandwich leave codes are under More settings.",
+    "Press Run. Each row gets Day, Expected Status, Marked As and Match. Observations and Summary are their own tables. Filter Match for False."
+   ],
+   "example": "Categories General=Sunday, holidays 26/01/2026, Republic Day.",
+   "keywords": [
+    "attendance",
+    "weekly off",
+    "holiday",
+    "leave",
+    "sandwich leave"
+   ],
+   "categories": [
+    "HR"
+   ]
+  },
+  "hr_analytics_dashboard": {
+   "title": "HR Analytics Dashboard",
+   "summary": "Headcount and attrition, by department, salary slab, age group, gender, experience and job role.",
+   "how_to": [
+    "Add the employee file.",
+    "Press Run. Crow finds the columns by name (Employee ID, Attrition, Department, Age ...). Any it misses, pick under More settings.",
+    "Count each Employee ID once, the experience measure, salary unit and salary bands are there too.",
+    "The KPIs come first; each breakdown (by department, slab, age group, gender, experience, role x satisfaction) is its own table."
+   ],
+   "example": "Attrition by Department, with the attrition rate.",
+   "keywords": [
+    "hr",
+    "attrition",
+    "headcount",
+    "employee",
+    "dashboard"
+   ],
+   "categories": [
+    "HR"
+   ]
+  },
+  "rate_updater": {
+   "title": "Rate Updater",
+   "summary": "Fill a rate into every row between two dates that meets your conditions.",
+   "how_to": [
+    "Add the register.",
+    "Date column, the start and end dates (e.g. 01/04/2026 to 30/04/2026), the column to fill and the rate.",
+    "Conditions (More settings): up to three column = value checks, e.g. Material = M1.",
+    "Press Run. Matching rows get the rate; the message says how many changed."
+   ],
+   "example": "Rate 125 for Material M1 from 01/04/2026 to 30/04/2026.",
+   "keywords": [
+    "rate update",
+    "fill rate",
+    "update price",
+    "rate between dates"
+   ],
+   "categories": [
+    "Vendor"
+   ]
+  },
+  "vendor_duplicate_finder": {
+   "title": "Vendor Duplicate Finder",
+   "summary": "Find vendors entered twice: same PAN, GST, bank account, or name and location.",
+   "how_to": [
+    "Add the vendor master.",
+    "Press Run. Crow finds the PAN, GST, Name, Vendor Code, Location, PIN, Bank Account and MSME columns by name. Any it misses, pick under More settings.",
+    "The Summary lists each check; each check's flagged vendors are their own table."
+   ],
+   "example": "Same PAN under two vendor codes.",
+   "keywords": [
+    "vendor duplicate",
+    "same pan",
+    "same gst",
+    "same bank account",
+    "vendor master"
+   ],
+   "categories": [
+    "Vendor"
+   ]
+  },
+  "rate_analysis": {
+   "title": "Rate Analysis",
+   "summary": "Compare PO / PR / GRN rates for the same item and find rate gaps.",
+   "how_to": [
+    "Add the PO, PR or GRN register.",
+    "Group by: what makes it the same item, e.g. Material + Plant. Date and Rate columns.",
+    "Quantity, plant, vendor, document, unit, the period (default monthly), minimum count and minimum gap % are under More settings.",
+    "Press Run. Groups with the biggest Incremental Purchase come first; each group's highest-rate row leads."
+   ],
+   "example": "Group by Material, date PO Date, rate Net Price.",
+   "keywords": [
+    "rate analysis",
+    "po rate",
+    "rate difference",
+    "price gap",
+    "grn rate"
+   ],
+   "categories": [
+    "Procurement"
+   ]
+  },
+  "source_product_topn": {
+   "title": "Source Product TopN",
+   "summary": "Top N customers in every source / product, with their share and the rest as Others.",
+   "how_to": [
+    "Add the sales register.",
+    "Split by: the source / product column. Customer: the customer key. Quantity: the figure to rank on.",
+    "Value (adds net realisation), a second split, extra figures, Top N (default 10) and Others are under More settings.",
+    "Press Run. The Top N table lists every branch; Summary gives each branch's totals and Top N share."
+   ],
+   "example": "Split by Plant, Customer Name, Qty MT, top 10.",
+   "keywords": [
+    "top n",
+    "top customers",
+    "top 10",
+    "ranking",
+    "source product"
+   ],
+   "categories": [
+    "Sales"
+   ]
+  },
+  "sales_rate_mapper": {
+   "title": "Sales Rate Mapper",
+   "summary": "Put the right rate on every sale from a rate list valid between dates.",
+   "how_to": [
+    "Add the sales file and the rate list.",
+    "Sales and Rates: pick them. Sale date, and the rate list's Valid From, Valid To and Rate columns.",
+    "Keys (More settings): the columns that must match in both, e.g. Customer Code and Material. Crow pairs them by name if left blank.",
+    "Press Run. Each sale gets an Applied Rate; Checklist shows how each sale was matched."
+   ],
+   "example": "Sales Invoice Date against rate list From / To, key Customer + Material.",
+   "keywords": [
+    "rate mapper",
+    "map rate",
+    "price list",
+    "applied rate",
+    "rate list"
+   ],
+   "categories": [
+    "Sales"
+   ]
+  },
+  "rate_checker_2": {
+   "title": "Rate Checker 2",
+   "summary": "Check the rate charged on every sale against the rate list valid on that date.",
+   "how_to": [
+    "Add the sales file and the rate list.",
+    "Sales and Rates: pick them. Sale date, and the rate list's Valid From, Valid To and Rate columns.",
+    "Keys (More settings): the columns that must match in both. Crow pairs them by name if left blank.",
+    "Press Run. Each sale gets the Applied Rate from the list to compare with what was billed; Checklist shows the match."
+   ],
+   "example": "Billed rate against the rate list valid on the invoice date.",
+   "keywords": [
+    "rate check",
+    "rate checker",
+    "billed rate",
+    "wrong rate"
+   ],
+   "categories": [
+    "Sales"
+   ]
+  },
+  "customer_analysis": {
+   "title": "Customer Analysis",
+   "summary": "Year-by-year figures per customer: who continued, who was added and who was lost.",
+   "how_to": [
+    "Add the sales register.",
+    "Customer: the customer key. Date: the invoice date. Figures: what to total per year, e.g. Qty, Value.",
+    "Carry columns, financial or calendar year, zero-means-no-trade and the date format are under More settings.",
+    "Press Run. One row per customer with each year's figures, a remark and Active / Lost. Category Summary totals each remark."
+   ],
+   "example": "Customer Name, Invoice Date, Qty and Value, financial years.",
+   "keywords": [
+    "customer analysis",
+    "lost customers",
+    "new customers",
+    "retention",
+    "year wise"
+   ],
+   "categories": [
+    "Sales"
+   ]
+  },
+  "cross_master_id_verifier": {
+   "title": "Cross Master ID Verifier",
+   "summary": "Check that the IDs in one master are in the others, and which are missing where.",
+   "how_to": [
+    "Add two to four master files.",
+    "File 1 and its ID column(s), File 2 and its ID column(s). Files 3 and 4 are under More settings.",
+    "Sequence check (More settings) also looks for gaps in running numbers.",
+    "Press Run. Cross Check shows each ID and where it is found; the other report sheets are their own tables."
+   ],
+   "example": "Vendor Code in the vendor master against the PO register.",
+   "keywords": [
+    "cross check",
+    "master",
+    "id check",
+    "missing ids",
+    "verify"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "stage_to_stage_ageing": {
+   "title": "Stage To Stage Ageing",
+   "summary": "Days taken from one stage to the next (e.g. PR to PO) for every document.",
+   "how_to": [
+    "Add the two stage files (e.g. PR register and PO register).",
+    "For each file: the matching column (e.g. PR No) and its date column.",
+    "Stage names and which date to count from are under More settings.",
+    "Press Run. Each document gets both dates and the days between them."
+   ],
+   "example": "PR No and PR Date against PO's PR No and PO Date.",
+   "keywords": [
+    "ageing",
+    "aging",
+    "days between",
+    "pr to po",
+    "turnaround"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "data_health_scorecard": {
+   "title": "Data Health Scorecard",
+   "summary": "One line per column: its type, how many cells are filled, missing and distinct.",
+   "how_to": [
+    "Add your file.",
+    "Press Run. No settings.",
+    "Each column gets its type, Filled, Missing, Distinct and notes on what looks wrong."
+   ],
+   "example": "Find the columns with the most missing values.",
+   "keywords": [
+    "data health",
+    "data quality",
+    "profile",
+    "missing values",
+    "scorecard"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "merged_with_sheetname": {
+   "title": "Merged With Sheetname",
+   "summary": "Stack every sheet of every added file into one table, with the sheet name on each row.",
+   "how_to": [
+    "Add the workbooks.",
+    "The name of the sheet column is under More settings.",
+    "Press Run. One table: every row with its file and sheet name."
+   ],
+   "example": "Twelve monthly sheets into one table.",
+   "keywords": [
+    "merge sheets",
+    "combine sheets",
+    "stack sheets",
+    "all sheets",
+    "append"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "pdf_reader": {
+   "title": "PDF Reader",
+   "summary": "Read the tables out of PDF files, text PDFs and scans alike, into one table.",
+   "how_to": [
+    "Add the PDF files (drop them on Crow).",
+    "Press Run. Every added PDF is read. To read only some, name them under More settings.",
+    "Mode, layout, rotation, scan quality, the Page column, number repair and a PDF password are under More settings.",
+    "The result has a Page column (and Source File with several PDFs). Export it to Excel."
+   ],
+   "example": "A scanned rate chart into Excel.",
+   "keywords": [
+    "pdf",
+    "pdf to excel",
+    "read pdf",
+    "ocr",
+    "scan",
+    "invoice pdf"
+   ],
+   "categories": [
+    "General"
+   ]
+  },
+  "gstr8a_reconciliation": {
+   "title": "GSTR-8A - Tally",
+   "summary": "Match GSTR-9 Table 8A (the GST portal Excel) with the purchase register.",
+   "how_to": [
+    "Put the 8A file and the purchase register in one folder.",
+    "Folder: press Browse, or paste the path. Keep exactly two Excel files in it: the one with \"8A\" in its name is read as the portal file, the other as books.",
+    "Press Run. GSTR8A_Reconciliation.xlsx is saved in that folder (an earlier one is replaced, so close it in Excel first), and its sheets open here.",
+    "Status is decided on GST, not on taxable value. Tolerance (More settings) is the Rs difference allowed."
+   ],
+   "example": "Folder D:\\GST\\8A with R9_8A.xlsx and Purchase Register.xlsx.",
+   "keywords": [
+    "8a",
+    "gstr 9",
+    "gstr9",
+    "table 8a",
+    "annual return",
+    "itc",
+    "purchase register",
+    "reconcile"
+   ],
+   "categories": [
+    "GST"
+   ]
+  },
+  "gstr2b_reconciliation": {
+   "title": "GSTR-2B - SAP",
+   "summary": "Match GSTR-2B with the purchase books, invoice by invoice.",
+   "how_to": [
+    "Put the GSTR-2B file and the books file in one folder.",
+    "Folder: press Browse, or paste the path. Keep exactly two Excel files in it: the one with \"2B\" in its name is read as GSTR-2B, the other as books.",
+    "Press Run. GSTR2B_Reconciliation.xlsx is saved in that folder (an earlier one is replaced, so close it in Excel first), and its sheets open here.",
+    "Check the Run Notes tab: it lists the column used for each amount. A tax column that was not found counts as 0.",
+    "Tolerance and sheet names are under More settings."
+   ],
+   "example": "Folder D:\\GST\\2B with GSTR2B.xlsx and Books.xlsx.",
+   "keywords": [
+    "2b",
+    "gstr 2b",
+    "gstr2b",
+    "itc",
+    "books vs 2b",
+    "purchase register",
+    "reconcile"
+   ],
+   "categories": [
+    "GST"
+   ]
+  },
+  "gst_audit": {
+   "title": "GST Audit - Return Challan summary",
+   "summary": "GSTR-1 vs GSTR-3B vs GST challans, read from the PDFs downloaded from the GST portal.",
+   "how_to": [
+    "Pick the folders of GSTR-3B PDFs, GSTR-1 PDFs and challan receipts: press Browse, or paste the path. Leave one blank to skip it.",
+    "Sub-folders are searched too, and one folder holding everything also works. File names do not matter.",
+    "Press Run. The audit workbook, with live Excel formulas, is saved in the first folder you picked (another folder: More settings). Its figures also open here.",
+    "Due dates are the 11th and the 20th; extensions are not known. Interest and late fee are estimates. The Errors tab lists PDFs that could not be read."
+   ],
+   "example": "A year of GSTR-1, GSTR-3B and challan PDFs for every GSTIN.",
+   "keywords": [
+    "gst audit",
+    "gstr 1",
+    "gstr1",
+    "gstr 3b",
+    "gstr3b",
+    "challan",
+    "rcm",
+    "late fee",
+    "interest"
+   ],
+   "categories": [
+    "GST"
+   ]
+  }
+ }
+}
