@@ -80,6 +80,8 @@ p { margin: 0 0 1em; }
 @media (min-width: 720px) { .wrap { padding: 0 28px; } }
 .muted { color: var(--ink-2); }
 .small { font-size: .9rem; }
+/* hidden wins over any display set below (the checkout showed its thank-you card before paying) */
+[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
