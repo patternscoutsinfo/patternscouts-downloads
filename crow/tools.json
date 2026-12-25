@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "categories": [
   "General",
   "Operations",
@@ -585,17 +585,17 @@
     "GST"
    ]
   },
-  "gstr2b_reconciliation": {
-   "title": "GSTR-2B - SAP",
-   "summary": "Match GSTR-2B with the purchase books, invoice by invoice.",
+  "gstr2b_tally": {
+   "title": "GSTR-2B - Tally",
+   "summary": "Match GSTR-2B (B2B, amendments, credit notes, ECO) with the purchase and debit note registers.",
    "how_to": [
     "Put the GSTR-2B file and the books file in one folder.",
-    "Folder: press Browse, or paste the path. Keep exactly two Excel files in it: the one with \"2B\" in its name is read as GSTR-2B, the other as books.",
+    "Folder: press Browse, or paste the path. Keep exactly two Excel or CSV files in it: the one with \"2B\" in its name is read as GSTR-2B, the other as books.",
+    "All B2B, B2BA, CDNR, CDNRA and ECO sheets of the 2B file are read. In the books, the main sheet and every Debit Note or Purchase Return sheet are read.",
     "Press Run. GSTR2B_Reconciliation.xlsx is saved in that folder (an earlier one is replaced, so close it in Excel first).",
-    "Check the Run Notes tab: it lists the column used for each amount. A tax column that was not found counts as 0.",
-    "Tolerance and sheet names are under More settings."
+    "Status is decided on GST, not on taxable value. Tolerance and sheet names are under More settings."
    ],
-   "example": "Folder D:\\GST\\2B with GSTR2B.xlsx and Books.xlsx.",
+   "example": "Folder D:\\GST\\2B with GSTR2B.xlsx and Purchase Register.xlsx.",
    "keywords": [
     "2b",
     "gstr 2b",
@@ -603,6 +603,9 @@
     "itc",
     "books vs 2b",
     "purchase register",
+    "debit note",
+    "credit note",
+    "tally",
     "reconcile"
    ],
    "categories": [
