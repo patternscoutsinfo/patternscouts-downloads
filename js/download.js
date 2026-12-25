@@ -2,7 +2,9 @@
    The "Download for Windows" button: points at the newest Crow
    release in the public downloads repository that has the one-file
    installer (releases tagged crow-v<x>, file ...-setup.exe), so a new
-   version needs no change to the website. If GitHub cannot be asked, the button opens the releases page.
+   version needs no change to the website. Until GitHub answers, or if it does
+   not, the button gives the setup file named in download.html: an
+   older Crow updates itself.
    ===================================================================== */
 (function () {
   "use strict";
@@ -10,7 +12,6 @@
   var btn = document.getElementById("get-crow");
   var repo = (window.PS || {}).DOWNLOADS_REPO;
   if (!btn || !repo) return;
-  btn.href = "https://github.com/" + repo + "/releases";
 
   // releases before Crow 2.5 have only a zip, which customers cannot install
   function setup(rel) { return (rel.assets || []).find(function (a) { return /setup\.exe$/i.test(a.name); }); }
@@ -39,5 +40,5 @@
         note.textContent = "Version " + rel.tag_name.replace(/^crow-v/, "") + mb + " · Windows 10 & 11";
       }
     })
-    .catch(function () { /* keep the releases page link */ });
+    .catch(function () { /* keep the setup file in the page */ });
 })();
