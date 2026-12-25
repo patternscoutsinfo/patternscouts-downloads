@@ -68,7 +68,7 @@
         : p.status === "beta" ? '<span class="badge badge-beta">Beta</span>' : "";
       var cta = p.sellable
         ? '<div class="hero-actions"><a class="btn btn-primary" href="#plans-section">See plans and buy</a>' +
-          '<a class="btn btn-ghost" href="/download.html">Download Bird Flew</a></div>'
+          '<a class="btn btn-ghost" href="/download.html">Download Crow</a></div>'
         : '<div class="hero-actions"><a class="btn btn-ghost" href="/contact.html?topic=Buying">Tell me when it launches</a></div>';
 
       elHead.innerHTML =

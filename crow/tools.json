@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "categories": [
   "General",
   "Operations",
@@ -14,10 +14,10 @@
    "title": "Group and Aggregate",
    "summary": "Group rows and aggregate values by selected columns.",
    "how_to": [
-    "Add your Excel file (Add files, bottom left). Crow finds the real header row and drops leading blank rows and columns.",
+    "Add your Excel file (Add files). Crow finds the real header row and drops leading blank rows and columns.",
     "Group by: tick one or more columns, e.g. Material Group + Plant, or Supplier + Month. Rows with the same values in these columns become one output row.",
     "Sum of / Average of / Count of: tick the columns for each. Sum and Average are for numbers; use Count for text columns.",
-    "Press Run. One row per group: the group columns, a Group Key (all group values joined), Row Count, then each metric. Export Excel saves it; your file is never changed."
+    "Press Run. One row per group: the group columns, a Group Key (all group values joined), Row Count, then each metric. The result is saved as a new Excel file; your file is never changed."
    ],
    "example": "Group by Plant, Sum of Net Price, Count of PO Number.",
    "keywords": [
@@ -65,7 +65,7 @@
     "Rows: the row labels, e.g. Customer Code, Cust Name. Columns (optional): spread across, e.g. Cement Type.",
     "Values: the fields to total, and how: Sum, Count, Average, Min or Max.",
     "Filter (optional, under More settings): a column and the values to keep, separated by commas.",
-    "Press Run. Grand Total row and column are added. Export Excel saves it."
+    "Press Run. Grand Total row and column are added. The result is saved as a new Excel file."
    ],
    "example": "Rows Customer, Columns Cement Type, Values Qty (Sum).",
    "keywords": [
@@ -103,11 +103,11 @@
   },
   "file_converter": {
    "title": "File Converter",
-   "summary": "Turn every added Excel or CSV file into tables you can export as Excel or CSV.",
+   "summary": "Turn every added Excel or CSV file into one Excel workbook, a sheet for each.",
    "how_to": [
     "Add the files to convert (xls, xlsx, xlsb, csv).",
     "Every sheet (More settings) is on: each sheet becomes its own table. Turn it off for the first sheet only.",
-    "Press Run, then Export: pick Excel or CSV. Values are kept as text, exactly as in the file."
+    "Press Run. Values are kept as text, exactly as in the file."
    ],
    "example": "Convert old .xls files to .xlsx.",
    "keywords": [
@@ -170,7 +170,7 @@
     "Add your register.",
     "Filter 1: a column, how to match (equals, contains, starts with ...), the values (comma separated) and Keep or Delete. Filters 2 and 3 are under More settings.",
     "Logic: AND (every filter) or OR (any filter). Ignore case and Remove blank rows are there too.",
-    "Press Run. The result is the kept rows; Deleted Rows holds what was taken out."
+    "Press Run. The Working sheet holds the kept rows, Deleted what was taken out, Raw the whole register."
    ],
    "example": "Delete rows where Status equals Cancelled.",
    "keywords": [
@@ -256,7 +256,7 @@
     "Add the CTC master and the salary register file(s). Every sheet of a register is one month.",
     "CTC and Salary registers: pick them. Then the Employee ID in each and the Days Present / Paid Days column.",
     "Name, Gross and Net columns, the PF / ESIC rates and the tolerance are under More settings.",
-    "Press Run. The audit workbook (with live Excel formulas) is saved in Downloads\\Crow; the Mapping sheet is shown in Crow."
+    "Press Run. The audit workbook (with live Excel formulas) is saved in the output folder."
    ],
    "example": "CTC Emp Code against Salary Emp Code, Paid Days.",
    "keywords": [
@@ -402,7 +402,7 @@
     "Add the sales file and the rate list.",
     "Sales and Rates: pick them. Sale date, and the rate list's Valid From, Valid To and Rate columns.",
     "Keys (More settings): the columns that must match in both, e.g. Customer Code and Material. Crow pairs them by name if left blank.",
-    "Press Run. Each sale gets an Applied Rate; Checklist shows how each sale was matched."
+    "Press Run. Three files are saved: the sales with an Applied Rate, the rate chart with its key, and the run checklist."
    ],
    "example": "Sales Invoice Date against rate list From / To, key Customer + Material.",
    "keywords": [
@@ -423,7 +423,7 @@
     "Add the sales file and the rate list.",
     "Sales and Rates: pick them. Sale date, and the rate list's Valid From, Valid To and Rate columns.",
     "Keys (More settings): the columns that must match in both. Crow pairs them by name if left blank.",
-    "Press Run. Each sale gets the Applied Rate from the list to compare with what was billed; Checklist shows the match."
+    "Press Run. Three files are saved: the sales with the Applied Rate to compare with what was billed, the rate chart with its key, and the run checklist."
    ],
    "example": "Billed rate against the rate list valid on the invoice date.",
    "keywords": [
@@ -543,10 +543,10 @@
    "title": "PDF Reader",
    "summary": "Read the tables out of PDF files, text PDFs and scans alike, into one table.",
    "how_to": [
-    "Add the PDF files (drop them on Crow).",
+    "Add the PDF files.",
     "Press Run. Every added PDF is read. To read only some, name them under More settings.",
     "Mode, layout, rotation, scan quality, the Page column, number repair and a PDF password are under More settings.",
-    "The result has a Page column (and Source File with several PDFs). Export it to Excel."
+    "The result has a Page column (and Source File with several PDFs)."
    ],
    "example": "A scanned rate chart into Excel.",
    "keywords": [
@@ -567,7 +567,7 @@
    "how_to": [
     "Put the 8A file and the purchase register in one folder.",
     "Folder: press Browse, or paste the path. Keep exactly two Excel files in it: the one with \"8A\" in its name is read as the portal file, the other as books.",
-    "Press Run. GSTR8A_Reconciliation.xlsx is saved in that folder (an earlier one is replaced, so close it in Excel first), and its sheets open here.",
+    "Press Run. GSTR8A_Reconciliation.xlsx is saved in that folder (an earlier one is replaced, so close it in Excel first).",
     "Status is decided on GST, not on taxable value. Tolerance (More settings) is the Rs difference allowed."
    ],
    "example": "Folder D:\\GST\\8A with R9_8A.xlsx and Purchase Register.xlsx.",
@@ -591,7 +591,7 @@
    "how_to": [
     "Put the GSTR-2B file and the books file in one folder.",
     "Folder: press Browse, or paste the path. Keep exactly two Excel files in it: the one with \"2B\" in its name is read as GSTR-2B, the other as books.",
-    "Press Run. GSTR2B_Reconciliation.xlsx is saved in that folder (an earlier one is replaced, so close it in Excel first), and its sheets open here.",
+    "Press Run. GSTR2B_Reconciliation.xlsx is saved in that folder (an earlier one is replaced, so close it in Excel first).",
     "Check the Run Notes tab: it lists the column used for each amount. A tax column that was not found counts as 0.",
     "Tolerance and sheet names are under More settings."
    ],
@@ -615,7 +615,7 @@
    "how_to": [
     "Pick the folders of GSTR-3B PDFs, GSTR-1 PDFs and challan receipts: press Browse, or paste the path. Leave one blank to skip it.",
     "Sub-folders are searched too, and one folder holding everything also works. File names do not matter.",
-    "Press Run. The audit workbook, with live Excel formulas, is saved in the first folder you picked (another folder: More settings). Its figures also open here.",
+    "Press Run. The audit workbook, with live Excel formulas, is saved in the first folder you picked (another folder: More settings).",
     "Due dates are the 11th and the 20th; extensions are not known. Interest and late fee are estimates. The Errors tab lists PDFs that could not be read."
    ],
    "example": "A year of GSTR-1, GSTR-3B and challan PDFs for every GSTIN.",

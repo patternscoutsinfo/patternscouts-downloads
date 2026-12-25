@@ -15,6 +15,6 @@ window.PS = {
   // Where the "request a key" form posts. Crow's existing edge function.
   REQUEST_PATH: "/functions/v1/crow-request",
 
-  // The PUBLIC GitHub repository the Bird Flew download comes from (pscore.DOWNLOADS_REPO).
+  // The PUBLIC GitHub repository the Crow download comes from (pscore.DOWNLOADS_REPO).
   DOWNLOADS_REPO: "patternscoutsinfo/patternscouts-downloads"
 };
